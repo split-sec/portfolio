@@ -1,0 +1,11 @@
+---
+import Memory from './Memory.astro';
+import { profile } from '../data/profile';
+---
+<section id="about">
+  <h2 data-reveal>About me</h2>
+  {profile.about.map((text) => <p class="lead" data-split>{text}</p>)}
+  {profile.outsideWork.map((text) => <p class="lead" data-split>{text}</p>)}
+  <p class="lead muted" data-reveal>{profile.location} · {profile.education}</p>
+  <Memory section="about" />
+</section>

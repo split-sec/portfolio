@@ -1,0 +1,13 @@
+---
+import { memories } from '../data/profile';
+
+const { section } = Astro.props;
+---
+{memories.filter((m) => m.section === section).map((m) => (
+  <figure class:list={['memory', m.side]} data-memory={m.effect}>
+    {m.photo
+      ? <img src={m.photo} alt={m.caption} loading="lazy" />
+      : <div class="placeholder">Your photo</div>}
+    <figcaption>{m.caption}</figcaption>
+  </figure>
+))}

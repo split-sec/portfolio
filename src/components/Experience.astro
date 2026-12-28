@@ -1,0 +1,18 @@
+---
+import Memory from './Memory.astro';
+import { experience } from '../data/profile';
+---
+<section id="experience">
+  <h2 data-reveal>Experience</h2>
+  <div class="timeline">
+    <span class="timeline-line" aria-hidden="true"></span>
+    {experience.map((job) => (
+      <article data-reveal>
+        <p class="muted">{job.dates}</p>
+        <h3>{job.role} · {job.company}</h3>
+        <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+      </article>
+    ))}
+  </div>
+  <Memory section="experience" />
+</section>

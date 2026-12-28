@@ -1,0 +1,45 @@
+---
+import Memory from './Memory.astro';
+import { projects } from '../data/profile';
+---
+<section id="projects">
+  <h2 data-reveal>Projects</h2>
+  <div class="cards">
+    {projects.map((project, i) => (
+      <button type="button" class="card" data-open={`project-${i}`} aria-haspopup="dialog" data-reveal>
+        <img src={project.thumbnail} alt="" width="640" height="400" />
+        <span class="card-title">{project.title}</span>
+        <span class="card-text">{project.description}</span>
+      </button>
+    ))}
+  </div>
+
+  {projects.map((project, i) => (
+    <dialog id={`project-${i}`} class="project-dialog" aria-labelledby={`project-${i}-title`} aria-describedby={`project-${i}-summary`}>
+      <div class="dialog-panel">
+        <header class="dialog-header">
+          <h3 id={`project-${i}-title`}>{project.title}</h3>
+          <p id={`project-${i}-summary`}>{project.description}</p>
+        </header>
+        <div class="dialog-body">
+          <img src={project.thumbnail} alt="" width="640" height="400" />
+          {project.details.map((text) => <p>{text}</p>)}
+          <ul class="tags">{project.tags.map((tag) => <li>{tag}</li>)}</ul>
+        </div>
+        <footer class="dialog-footer">
+          <button type="button" class="btn" data-close>Close</button>
+          {project.repo && <a class:list={['btn', { primary: !project.live }]} href={project.repo} target="_blank" rel="noreferrer">GitHub</a>}
+          {project.live && <a class="btn primary" href={project.live} target="_blank" rel="noreferrer">Live site</a>}
+        </footer>
+        <button type="button" class="close" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </dialog>
+  ))}
+  <Memory section="projects" />
+</section>
+
+<script>
+  import '../scripts/dialogs';
+</script>

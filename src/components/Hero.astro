@@ -1,0 +1,16 @@
+---
+import { profile } from '../data/profile';
+import Dock from './react/Dock';
+---
+<header class="hero" id="top">
+  <div class="intro">
+    {profile.photo
+      ? <img class="avatar" src={profile.photo} alt={profile.name} width="140" height="140" />
+      : <div class="avatar" aria-hidden="true">{profile.initials}</div>}
+    <p class="name">{profile.name}</p>
+  </div>
+  <h1 data-split>{profile.headline}</h1>
+  <div class="intro">
+    <Dock client:load github={profile.github} linkedin={profile.linkedin} email={profile.email} />
+  </div>
+</header>
