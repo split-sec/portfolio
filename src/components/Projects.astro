@@ -9,6 +9,7 @@ import { projects } from '../data/profile';
       <button type="button" class="card" data-open={`project-${i}`} aria-haspopup="dialog" data-reveal>
         <img src={project.thumbnail} alt="" width="640" height="400" />
         <span class="card-title">{project.title}</span>
+        {project.inProgress && <span class="badge">In progress</span>}
         <span class="card-text">{project.description}</span>
       </button>
     ))}
@@ -19,6 +20,7 @@ import { projects } from '../data/profile';
       <div class="dialog-panel">
         <header class="dialog-header">
           <h3 id={`project-${i}-title`}>{project.title}</h3>
+          {project.inProgress && <span class="badge">In progress</span>}
           <p id={`project-${i}-summary`}>{project.description}</p>
         </header>
         <div class="dialog-body">
@@ -28,7 +30,10 @@ import { projects } from '../data/profile';
         </div>
         <footer class="dialog-footer">
           <button type="button" class="btn" data-close>Close</button>
-          {project.repo && <a class:list={['btn', { primary: !project.live }]} href={project.repo} target="_blank" rel="noreferrer">GitHub</a>}
+          {project.repo && <a class:list={['btn', { primary: !project.live }]} href={project.repo} target="_blank" rel="noreferrer">
+            Open on GitHub
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+          </a>}
           {project.live && <a class="btn primary" href={project.live} target="_blank" rel="noreferrer">Live site</a>}
         </footer>
         <button type="button" class="close" data-close aria-label="Close">

@@ -38,23 +38,24 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     });
   });
 
-  // Each memory card arrives in its own way.
+  // Each memory card arrives in its own way, without ever going blank or dark.
   const entrances: Record<string, gsap.TweenVars> = {
-    // falls from above and bounces into place
-    drop: { y: -180, opacity: 0, duration: 1.1, ease: 'bounce.out' },
-    // swings like a photo pinned at the top
-    swing: { rotation: -45, opacity: 0, transformOrigin: 'top center', duration: 1.6, ease: 'elastic.out(1, 0.35)' },
-    // turns over from its back
-    flip: { rotationY: -180, transformPerspective: 700, opacity: 0, duration: 1.1, ease: 'power2.inOut' },
-    // develops like an instant photo
-    develop: { scale: 1.15, opacity: 0, filter: 'blur(14px) brightness(2)', duration: 1.6, ease: 'power1.out' },
+    // settles from just above
+    drop: { y: -48, duration: 0.8, ease: 'back.out(1.8)' },
+    // swings a little, like a pinned photo
+    swing: { rotation: -12, transformOrigin: 'top center', duration: 1.2, ease: 'elastic.out(1, 0.45)' },
+    // turns in from an angle
+    flip: { rotationY: -60, transformPerspective: 700, duration: 0.8, ease: 'power2.out' },
+    // comes into focus
+    develop: { scale: 1.06, filter: 'blur(6px)', duration: 0.9, ease: 'power1.out' },
   };
 
   gsap.utils.toArray<HTMLElement>('[data-memory]').forEach((el) => {
     gsap.from(el, {
+      opacity: 0,
       ...entrances[el.dataset.memory!],
       clearProps: 'all',
-      scrollTrigger: { trigger: el, start: 'top 80%', once: true },
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
     });
   });
 });

@@ -9,8 +9,9 @@ import Dock from './react/Dock';
       : <div class="avatar" aria-hidden="true">{profile.initials}</div>}
     <p class="name">{profile.name}</p>
   </div>
-  <h1 data-split>{profile.headline}</h1>
-  <div class="intro">
+  <h1 class="intro">{profile.headline}</h1>
+  <div class="intro actions">
     <Dock client:load github={profile.github} linkedin={profile.linkedin} email={profile.email} />
+    <a class="btn" href={profile.resume} download>Download résumé</a>
   </div>
 </header>

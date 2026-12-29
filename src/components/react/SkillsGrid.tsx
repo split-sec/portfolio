@@ -13,12 +13,13 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 // simple-icons has no AWS logo, so it gets a generic cloud.
 const cloud = 'M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z';
 
-// The headline skills only, to keep the section short.
-const skills: [name: string, icon: SimpleIcon | null][] = [
-  ['Python', siPython], ['Go', siGo], ['Java', siOpenjdk], ['TypeScript', siTypescript], ['Django', siDjango],
-  ['Spring Boot', siSpringboot], ['Node.js', siNodedotjs], ['React', siReact], ['Next.js', siNextdotjs],
-  ['AWS', null], ['Docker', siDocker], ['PostgreSQL', siPostgresql], ['MongoDB', siMongodb],
-  ['Redis', siRedis], ['MCP', siModelcontextprotocol], ['LangChain', siLangchain],
+// The headline skills only, grouped to be read at a glance.
+const groups: { title: string; skills: [name: string, icon: SimpleIcon | null][] }[] = [
+  { title: 'Languages', skills: [['Python', siPython], ['Go', siGo], ['Java', siOpenjdk], ['TypeScript', siTypescript]] },
+  { title: 'Backend', skills: [['Django', siDjango], ['Spring Boot', siSpringboot], ['Node.js', siNodedotjs]] },
+  { title: 'Frontend', skills: [['React', siReact], ['Next.js', siNextdotjs]] },
+  { title: 'Data', skills: [['PostgreSQL', siPostgresql], ['MongoDB', siMongodb], ['Redis', siRedis]] },
+  { title: 'Cloud and AI', skills: [['AWS', null], ['Docker', siDocker], ['MCP', siModelcontextprotocol], ['LangChain', siLangchain]] },
 ];
 
 // Very dark or very light brand colours vanish on one theme, so those follow the text colour.
@@ -44,11 +45,11 @@ function Icon({ icon }: { icon: SimpleIcon | null }) {
 }
 
 export default function SkillsGrid() {
-  const root = useRef<HTMLUListElement>(null);
+  const root = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from(root.current!.children, {
+      gsap.from(root.current!.querySelectorAll('li'), {
         opacity: 0, scale: 0.8, y: 12, duration: 0.45, stagger: 0.04, ease: 'back.out(1.6)',
         clearProps: 'all',
         scrollTrigger: { trigger: root.current, start: 'top 90%', once: true },
@@ -57,13 +58,20 @@ export default function SkillsGrid() {
   }, { scope: root });
 
   return (
-    <ul className="skills" ref={root}>
-      {skills.map(([name, icon]) => (
-        <li key={name}>
-          <Icon icon={icon} />
-          <span>{name}</span>
-        </li>
+    <div ref={root}>
+      {groups.map((group) => (
+        <div className="skill-group" key={group.title}>
+          <h3>{group.title}</h3>
+          <ul className="skills">
+            {group.skills.map(([name, icon]) => (
+              <li key={name}>
+                <Icon icon={icon} />
+                <span>{name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }

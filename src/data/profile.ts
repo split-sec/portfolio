@@ -3,6 +3,12 @@
 export const profile = {
   name: 'Shyam Venkatesh',
   initials: 'SV',
+  // Your live address, e.g. 'https://portfolio.example.workers.dev'. Sharing previews need it.
+  siteUrl: 'https://shyamvenkatesh.in',
+  // A copy of your résumé without the phone number, in public/.
+  resume: '/Shyam-Venkatesh-Resume.pdf',
+  jobTitle: 'Software Engineer',
+  employer: 'Paperflite Marketing Technologies',
   photo: '/profile.jpg' as string | null,
   headline: 'Software engineer building scalable backends and web apps',
   about: [
@@ -10,10 +16,7 @@ export const profile = {
     'I like designing REST APIs, breaking monoliths into microservices, and building asynchronous systems that recover well when things fail.',
   ],
   outsideWork: [
-    'On weekends I play cricket, and I am working on my skills so I can play more white-ball and red-ball cricket. I also play badminton, table tennis, volleyball and football.',
-    'I love cooking, and I am trying to make my kitchen better and grow my repertoire of recipes.',
-    'I watch anime, and as a result I learned Japanese.',
-    'You will always find me with an earphone on, because I love music.',
+    'On weekends I play cricket, working on my skills so I can play more white-ball and red-ball matches, and I also play badminton, table tennis, volleyball and football. I love cooking and am improving my kitchen and my repertoire of recipes. Anime led me to learn Japanese, and you will always find me with an earphone on, because I love music.',
   ],
   location: 'Coimbatore, Tamil Nadu',
   education: 'B.E. Electronics and Communication Engineering, Knowledge Institute of Technology, 2019–2023',
@@ -55,42 +58,45 @@ export const experience = [
 ];
 
 export const projects = [
-  // `details` shows in the pop-up. Add `repo` and `live` addresses when you have them.
+  // `details` shows in the pop-up. Set `inProgress` to false once a project works.
   // To use a screenshot, put it in public/thumbnails/ and change `thumbnail`.
   {
-    title: 'Netflix tech feature implementation',
-    description: 'My own implementation of a feature drawn from Netflix engineering.',
+    title: 'Multi-ratio video reframing',
+    description: 'Turning 16:9 video into vertical, portrait and square crops that follow the action.',
     details: [
-      'The goal is to take one feature from Netflix engineering and build my own version of it.',
-      'The focus is on understanding the design choices behind it and how they hold up at scale.',
+      'Inspired by how Netflix resizes its footage for mobile feeds and marketing. A plain centre crop loses people who move off-centre.',
+      'The plan: split a video into shots, find what matters in each one using faces and visual saliency, then move the crop window smoothly to produce 9:16, 4:5 and 1:1 versions.',
     ],
-    tags: ['System design'],
+    tags: ['Computer vision', 'Video', 'System design'],
     thumbnail: '/thumbnails/netflix.svg',
-    repo: null as string | null,
+    repo: 'https://github.com/split-sec/video-reframing' as string | null,
     live: null as string | null,
+    inProgress: true,
   },
   {
-    title: 'Rate limiter',
-    description: 'A rate limiter that controls how many requests a client can make in a given time.',
+    title: 'API rate limiter',
+    description: 'Limiting how many requests a client can make, consistently across several servers.',
     details: [
-      'A rate limiter protects a service by capping how many requests each client can send in a time window.',
-      'Requests within the limit pass through, and the rest are turned away until there is room again.',
+      'A rate limiter protects a service by capping how many requests each client can send. Counting them gets harder when several servers share the traffic.',
+      'The plan: compare fixed window, sliding window and token bucket algorithms, keep shared state in Redis with atomic Lua scripts, and reply with 429 and Retry-After when a client is over the limit.',
     ],
-    tags: ['System design', 'Backend'],
+    tags: ['System design', 'Backend', 'Redis'],
     thumbnail: '/thumbnails/rate-limiter.svg',
-    repo: null as string | null,
+    repo: 'https://github.com/split-sec/rate-limiter' as string | null,
     live: null as string | null,
+    inProgress: true,
   },
   {
     title: 'Firecracker with Go on AWS',
     description: 'Running lightweight Firecracker microVMs on AWS, controlled from Go.',
     details: [
-      'Firecracker is an open source virtual machine monitor that runs small, fast microVMs.',
-      'The project is about starting and managing those microVMs from Go on AWS infrastructure.',
+      'Firecracker is an open source virtual machine monitor that runs small, fast microVMs. The starting point is Alex Ellis’s lab, which builds one from a container image.',
+      'The plan: build a root filesystem from a container, boot it with networking, manage the microVMs from Go on AWS, and try snapshot and restore.',
     ],
     tags: ['Go', 'Firecracker', 'AWS'],
     thumbnail: '/thumbnails/firecracker.svg',
-    repo: null as string | null,
+    repo: 'https://github.com/split-sec/firecracker-go' as string | null,
     live: null as string | null,
+    inProgress: true,
   },
 ];

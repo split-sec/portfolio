@@ -6,7 +6,7 @@ const { section } = Astro.props;
 {memories.filter((m) => m.section === section).map((m) => (
   <figure class:list={['memory', m.side]} data-memory={m.effect}>
     {m.photo
-      ? <img src={m.photo} alt={m.caption} loading="lazy" />
+      ? <img src={m.photo} alt={m.caption} width="640" height="800" decoding="async" />
       : <div class="placeholder">Your photo</div>}
     <figcaption>{m.caption}</figcaption>
   </figure>
